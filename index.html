@@ -3,59 +3,441 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AZ Digital — drīzumā</title>
-<meta name="description" content="AZ Digital: AI konsultācijas, programmu izstrāde, pārdošana un starpniecība. Mājaslapa drīzumā.">
+<title>AZ Digital — mākslīgais intelekts un programmatūra uzņēmumiem</title>
+<meta name="description" content="AZ Digital palīdz uzņēmumiem ieviest mākslīgo intelektu, izstrādā programmatūru pēc pasūtījuma un palīdz izvēlēties piemērotus tehnoloģiju risinājumus.">
 <meta name="theme-color" content="#0E1726">
+<meta property="og:title" content="AZ Digital — risinājumi no A līdz Z">
+<meta property="og:description" content="AI konsultācijas, programmatūras izstrāde, tehnoloģiju iegāde un starpniecība.">
+<meta property="og:url" content="https://www.azdigital.lv/">
+<meta property="og:type" content="website">
 <link rel="canonical" href="https://www.azdigital.lv/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-  :root { --navy: #0E1726; --tile: #17233A; --lime: #C8F53C; --mute: #B8C2D3; --dim: #8A96AA; }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    margin: 0; background: var(--navy); color: #FFFFFF;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
-    display: flex; flex-direction: column; min-height: 100vh;
-  }
-  main {
-    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 36px; padding: 48px 24px; text-align: center;
-  }
-  .mark { width: clamp(120px, 22vw, 180px); height: auto; }
-  .dot { animation: pulse 2.4s ease-in-out infinite; transform-origin: 40px 73px; }
-  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(.8); } }
-  .word { margin: 0; font-size: clamp(44px, 9vw, 84px); line-height: 1; letter-spacing: -2px; font-weight: 700; }
-  .word span { font-weight: 400; color: var(--mute); }
-  .tag { margin: -16px 0 0; font-size: clamp(12px, 2.4vw, 15px); font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: var(--mute); }
-  .status { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 12px; }
-  .status p { margin: 0; font-size: clamp(18px, 3.4vw, 22px); }
-  .bar { width: 200px; height: 3px; border-radius: 3px; background: var(--tile); overflow: hidden; }
-  .bar i { display: block; width: 40%; height: 100%; background: var(--lime); border-radius: 3px; animation: slide 2.2s ease-in-out infinite; }
-  @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
-  .services { margin: 0; font-size: 15px; color: var(--dim); line-height: 1.6; }
-  footer { padding: 24px; text-align: center; font-size: 13px; color: var(--dim); }
-  @media (prefers-reduced-motion: reduce) { .dot, .bar i { animation: none; } }
+:root {
+  --paper: #F3F5F7;
+  --white: #FFFFFF;
+  --ink: #0E1726;
+  --ink-2: #17233A;
+  --slate: #465166;
+  --mist: #9AA6B8;
+  --line: #D5DAE1;
+  --lime: #C8F53C;
+  --display: 'Space Grotesk', system-ui, sans-serif;
+  --text: 'IBM Plex Sans', system-ui, sans-serif;
+  --wrap: 1200px;
+  --gutter: clamp(20px, 4vw, 48px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.65 var(--text); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.dark :focus-visible { outline-color: var(--lime); }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+h2 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.08; }
+h3 { font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
+p { margin: 0; }
+.lead { font-size: 19px; color: var(--slate); max-width: 58ch; }
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--white); padding: 10px 16px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 10px; font: 600 16px/1 var(--text); text-decoration: none; border: 1.5px solid var(--ink); cursor: pointer; transition: background .15s, color .15s; }
+.btn-solid { background: var(--ink); color: var(--white); }
+.btn-solid:hover { background: var(--ink-2); }
+.btn-line { background: transparent; color: var(--ink); }
+.btn-line:hover { background: var(--ink); color: var(--white); }
+
+/* Header */
+.site-head { position: sticky; top: 0; z-index: 5; background: rgba(243,245,247,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 500 22px/1 var(--display); letter-spacing: -0.01em; }
+.brand b { font-weight: 700; }
+.brand span { color: var(--slate); }
+.nav { display: flex; align-items: center; gap: 32px; font-weight: 500; font-size: 16px; }
+.nav a { text-decoration: none; }
+.nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 6px; }
+.menu { display: none; }
+
+/* Hero */
+.hero { padding: clamp(56px, 9vw, 112px) 0 0; }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: end; }
+.hero h1 { font-size: clamp(40px, 6.2vw, 76px); line-height: 1.02; letter-spacing: -0.035em; max-width: 15ch; }
+.hero-side { display: grid; gap: 28px; padding-bottom: 8px; }
+.hero-side .lead { font-size: 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* The A–Z route */
+.route { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(12px, 2vw, 28px); margin-top: clamp(56px, 8vw, 96px); padding-bottom: clamp(56px, 8vw, 96px); border-bottom: 1px solid var(--line); }
+.route-letter { font: 700 clamp(88px, 15vw, 200px)/.8 var(--display); letter-spacing: -0.06em; color: var(--ink); }
+.route-line { position: relative; list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; }
+.route-line::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: var(--ink); transform-origin: left; }
+.stop { position: relative; display: grid; justify-items: center; gap: 14px; flex: 1; }
+.stop i { width: 24px; height: 24px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.stop:first-child i { background: var(--lime); }
+.stop span { font: 500 15px/1.2 var(--display); white-space: nowrap; }
+.js .route-line::before { transform: scaleX(0); transition: transform 1.4s cubic-bezier(.6,0,.2,1) .2s; }
+.js .stop { opacity: 0; transition: opacity .4s ease; }
+.js .route.on .route-line::before { transform: scaleX(1); }
+.js .route.on .stop { opacity: 1; }
+.js .route.on .stop:nth-child(1) { transition-delay: .35s; }
+.js .route.on .stop:nth-child(2) { transition-delay: .6s; }
+.js .route.on .stop:nth-child(3) { transition-delay: .85s; }
+.js .route.on .stop:nth-child(4) { transition-delay: 1.1s; }
+.js .route.on .stop:nth-child(5) { transition-delay: 1.35s; }
+
+/* Sections */
+section { scroll-margin-top: 72px; }
+.block { padding: clamp(72px, 10vw, 128px) 0; }
+.block-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: clamp(40px, 6vw, 72px); }
+
+/* Services: rows, not cards */
+.services { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.service { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); padding: clamp(32px, 4vw, 48px) 0; border-bottom: 1px solid var(--line); }
+.service h3 { font-size: clamp(26px, 2.8vw, 34px); }
+.service-body { display: grid; gap: 20px; }
+.service-body p { color: var(--slate); max-width: 56ch; }
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px; }
+.ticks li { position: relative; padding-left: 22px; font-size: 16px; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--ink); }
+
+/* Work: the one dark band */
+.dark { background: var(--ink); color: var(--white); }
+.dark .lead { color: #C3CCDA; }
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 32px); }
+.case { background: var(--ink-2); border-radius: 16px; padding: clamp(28px, 3.5vw, 44px); display: grid; gap: 20px; align-content: start; }
+.case-kind { color: #C3CCDA; font-size: 16px; }
+.case h3 { font-size: clamp(24px, 2.4vw, 30px); }
+.case dl { margin: 8px 0 0; display: grid; gap: 0; border-top: 1px solid #2C3A55; }
+.case dl div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #2C3A55; font-size: 16px; }
+.case dt { color: var(--mist); }
+.case dd { margin: 0; }
+
+/* Process */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; counter-reset: step; }
+.step { padding: 28px 24px 0 0; border-top: 2px solid var(--ink); position: relative; counter-increment: step; }
+.step::before { content: ""; position: absolute; top: -9px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.step:first-child::before { background: var(--lime); }
+.step-n { display: block; font: 500 15px/1 var(--display); color: var(--slate); margin-bottom: 12px; }
+.step-n::before { content: counter(step) ". "; }
+.step h3 { font-size: 22px; margin-bottom: 10px; }
+.step p { color: var(--slate); font-size: 16px; }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); }
+.about-text { display: grid; gap: 20px; font-size: 18px; }
+.about-text p { max-width: 60ch; }
+.promises { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.promises li { padding: 18px 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+
+/* Contact */
+.contact-band { background: var(--white); border-top: 1px solid var(--line); }
+.contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); }
+.contact-info { display: grid; gap: 24px; align-content: start; }
+.contact-info dl { margin: 12px 0 0; display: grid; gap: 18px; }
+.contact-info dt { color: var(--slate); font-size: 15px; }
+.contact-info dd { margin: 2px 0 0; font: 500 20px/1.3 var(--display); }
+.contact-info dd a { text-decoration: none; border-bottom: 1.5px solid var(--ink); }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.field { display: grid; gap: 8px; font-size: 15px; font-weight: 500; }
+.field.wide { grid-column: 1 / -1; }
+.field small { font-weight: 400; color: var(--slate); }
+input, select, textarea { font: 400 16px/1.4 var(--text); color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; padding: 13px 14px; width: 100%; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ink); background: var(--white); }
+textarea { min-height: 150px; resize: vertical; }
+.form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.form-foot p { color: var(--slate); font-size: 15px; max-width: 42ch; }
+
+/* Footer */
+.site-foot { background: var(--ink); color: #C3CCDA; padding: 48px 0; font-size: 15px; }
+.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+.site-foot .brand { color: var(--white); }
+.site-foot .brand span { color: #C3CCDA; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 24px; }
+.foot-links a { text-decoration: none; }
+.foot-links a:hover { color: var(--white); text-decoration: underline; }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-top, .block-head, .service, .about, .contact { grid-template-columns: minmax(0, 1fr); }
+  .work { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 0; border-left: 2px solid var(--ink); margin-left: 8px; }
+  .step { border-top: 0; padding: 0 0 32px 28px; }
+  .step::before { top: 2px; left: -9px; }
+}
+@media (max-width: 760px) {
+  .nav { display: none; }
+  .menu { display: block; position: relative; }
+  .menu summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 10px; font-weight: 600; padding: 0 4px; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu nav { position: absolute; right: 0; top: 52px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 8px; display: grid; min-width: 220px; box-shadow: 0 12px 32px rgba(14,23,38,.12); }
+  .menu nav a { padding: 12px 14px; text-decoration: none; border-radius: 8px; font-weight: 500; }
+  .menu nav a:hover { background: var(--paper); }
+  .route { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 8px; }
+  .route-letter { font-size: 96px; }
+  .route-line { flex-direction: column; gap: 22px; padding: 10px 0 10px 0; margin-left: 20px; }
+  .route-line::before { left: 11px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; transform-origin: top; }
+  .js .route-line::before { transform: scaleY(0); }
+  .js .route.on .route-line::before { transform: scaleY(1); }
+  .stop { grid-template-columns: 24px auto; justify-items: start; align-items: center; gap: 16px; }
+  .ticks { grid-template-columns: minmax(0, 1fr); }
+  .case dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  form { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .route-line::before, .js .stop { transition: none; transform: none; opacity: 1; }
+}
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<main>
-  <svg class="mark" viewBox="0 0 120 120" role="img" aria-label="AZ Digital logo">
-    <rect width="120" height="120" rx="28" fill="#17233A"></rect>
-    <path d="M22 86 L40 34 L58 86" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path>
-    <path d="M66 34 H98 L66 86 H98" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path>
-    <circle class="dot" cx="40" cy="73" r="5.5" fill="#C8F53C"></circle>
-  </svg>
-  <h1 class="word">AZ <span>Digital</span></h1>
-  <p class="tag">Risinājumi no A līdz Z</p>
-  <div class="status">
-    <p>Mājaslapa top. Drīzumā!</p>
-    <div class="bar" aria-hidden="true"><i></i></div>
+<a class="skip" href="#saturs">Pāriet uz saturu</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="AZ Digital, uz lapas sākumu">
+      <svg width="38" height="38" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#0E1726"/><path d="M22 86 L40 34 L58 86" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 34 H98 L66 86 H98" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="73" r="5.5" fill="#C8F53C"/></svg>
+      <span><b style="color:#0E1726">AZ</b> Digital</span>
+    </a>
+    <nav class="nav" aria-label="Galvenā izvēlne">
+      <a href="#pakalpojumi">Pakalpojumi</a>
+      <a href="#paveiktais">Paveiktais</a>
+      <a href="#process">Kā strādājam</a>
+      <a href="#par-mums">Par mums</a>
+      <a class="btn btn-solid" href="#kontakti">Pieteikt sarunu</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="Atvērt izvēlni">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        Izvēlne
+      </summary>
+      <nav aria-label="Izvēlne">
+        <a href="#pakalpojumi">Pakalpojumi</a>
+        <a href="#paveiktais">Paveiktais</a>
+        <a href="#process">Kā strādājam</a>
+        <a href="#par-mums">Par mums</a>
+        <a href="#kontakti">Kontakti</a>
+      </nav>
+    </details>
   </div>
-  <p class="services">AI konsultācijas · Programmu izstrāde · Pārdošana un starpniecība</p>
+</header>
+
+<main id="saturs">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <h1>Mākslīgais intelekts un programmatūra jūsu uzņēmuma ikdienai</h1>
+        <div class="hero-side">
+          <p class="lead">Palīdzam saprast, kur AI un automatizācija ietaupa laiku, izstrādājam tam vajadzīgos rīkus un parūpējamies, lai tie strādā arī pēc nodošanas.</p>
+          <div class="actions">
+            <a class="btn btn-solid" href="#kontakti">Pieteikt sarunu</a>
+            <a class="btn btn-line" href="#paveiktais">Apskatīt paveikto</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="route" aria-label="Darba ceļš no A līdz Z: ideja, analīze, izstrāde, ieviešana, atbalsts">
+        <span class="route-letter" aria-hidden="true">A</span>
+        <ol class="route-line">
+          <li class="stop"><i aria-hidden="true"></i><span>Ideja</span></li>
+          <li class="stop"><i aria-hidden="true"></i><span>Analīze</span></li>
+          <li class="stop"><i aria-hidden="true"></i><span>Izstrāde</span></li>
+          <li class="stop"><i aria-hidden="true"></i><span>Ieviešana</span></li>
+          <li class="stop"><i aria-hidden="true"></i><span>Atbalsts</span></li>
+        </ol>
+        <span class="route-letter" aria-hidden="true">Z</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pakalpojumi" aria-labelledby="pak-h">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 id="pak-h">Pakalpojumi</h2>
+        <p class="lead">Viens partneris visam ceļam: no pirmās idejas līdz risinājumam, kas strādā jūsu komandas ikdienā.</p>
+      </div>
+      <ul class="services">
+        <li class="service">
+          <h3>AI konsultācijas un ieviešana</h3>
+          <div class="service-body">
+            <p>Izvērtējam jūsu procesus un atrodam vietas, kur mākslīgais intelekts dod izmērāmu ieguvumu. Pēc tam palīdzam to ieviest un iemācām komandai to lietot.</p>
+            <ul class="ticks">
+              <li>Procesu un datu izvērtējums</li>
+              <li>AI asistenti klientiem un darbiniekiem</li>
+              <li>Dokumentu apstrādes automatizācija</li>
+              <li>Apmācības AI rīku lietošanā</li>
+            </ul>
+          </div>
+        </li>
+        <li class="service">
+          <h3>Programmatūras izstrāde</h3>
+          <div class="service-body">
+            <p>Tīmekļa lietotnes un iekšējie rīki, kas veidoti jūsu darba plūsmai, nevis otrādi. Bez liekām licencēm un funkcijām, ko neviens neizmanto.</p>
+            <ul class="ticks">
+              <li>Vadības paneļi un atskaites</li>
+              <li>Noliktavas, servisa un resursu uzskaite</li>
+              <li>Lietotnes darbiniekiem, arī bez interneta</li>
+              <li>Integrācijas ar Excel un esošajām sistēmām</li>
+            </ul>
+          </div>
+        </li>
+        <li class="service">
+          <h3>Tehnoloģiju iegāde un starpniecība</h3>
+          <div class="service-body">
+            <p>Palīdzam izvēlēties un iegādāties piemērotus produktus un pakalpojumus un savedam jūs ar uzticamiem piegādātājiem.</p>
+            <ul class="ticks">
+              <li>Programmatūras un licenču izvēle</li>
+              <li>Piegādātāju atlase un salīdzināšana</li>
+              <li>Cenu un nosacījumu saskaņošana</li>
+              <li>Iegādes pavadīšana līdz ieviešanai</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block dark" id="paveiktais" aria-labelledby="pav-h">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 id="pav-h">Paveiktais</h2>
+        <p class="lead">Divas sistēmas, ko ražošanas uzņēmums izmanto savā darbā Baltijā.</p>
+      </div>
+      <div class="work">
+        <article class="case">
+          <p class="case-kind">Servisa centra vadības sistēma</p>
+          <h3>Viss atjaunošanas centra darbs vienuviet</h3>
+          <dl>
+            <div><dt>Ko aptver</dt><dd>Pieprasījums, atjaunošana, krājumi, darba stundas, KPI un prēmijas</dd></div>
+            <div><dt>Kur lieto</dt><dd>Latvijā, Lietuvā un Igaunijā</dd></div>
+            <div><dt>Lietotāji</dt><dd>Vadība, servisa darbinieki un administratori, katram savas tiesības</dd></div>
+            <div><dt>Tehnoloģija</dt><dd>Tīmekļa lietotne ar mākoņa datubāzi</dd></div>
+          </dl>
+        </article>
+        <article class="case">
+          <p class="case-kind">Inventarizācijas lietotne</p>
+          <h3>Ikmēneša inventarizācija 12 noliktavās</h3>
+          <dl>
+            <div><dt>Skenēšana</dt><dd>Ar rokas skeneri, tālruņa kameru vai fotoattēlu</dd></div>
+            <div><dt>Bez interneta</dt><dd>Darbojas arī bezsaistē, dati nosūtās, kad savienojums atgriežas</dd></div>
+            <div><dt>Lietotāji</dt><dd>Administratori, valstu un noliktavu vadītāji, darbinieki</dd></div>
+            <div><dt>Atskaites</dt><dd>Excel imports un apvienotā atskaite par visām noliktavām</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="process" aria-labelledby="pro-h">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 id="pro-h">Kā strādājam</h2>
+        <p class="lead">Pieci soļi no A līdz Z. Katrā no tiem jūs zināt, kas notiek, cik tas maksā un kas būs nākamais.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step-n">solis</span><h3>Ideja</h3><p>Īsa saruna par jūsu mērķi un to, kas šobrīd traucē.</p></li>
+        <li class="step"><span class="step-n">solis</span><h3>Analīze</h3><p>Izpētām procesus un datus un sagatavojam piedāvājumu ar apjomu, termiņu un cenu.</p></li>
+        <li class="step"><span class="step-n">solis</span><h3>Izstrāde</h3><p>Strādājam pa posmiem un regulāri rādām starprezultātus.</p></li>
+        <li class="step"><span class="step-n">solis</span><h3>Ieviešana</h3><p>Palaižam risinājumu, pārceļam datus un apmācām komandu.</p></li>
+        <li class="step"><span class="step-n">solis</span><h3>Atbalsts</h3><p>Uzraugām, labojam un attīstām arī pēc nodošanas.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="par-mums" aria-labelledby="par-h" style="padding-top:0">
+    <div class="wrap about">
+      <h2 id="par-h">Viens kontakts visam projektam</h2>
+      <div class="about-text">
+        <p>AZ Digital dibināja Aivars Zaikovskis. Jūs runājat ar to pašu cilvēku, kurš izvērtē jūsu situāciju, izstrādā risinājumu un vēlāk to uztur.</p>
+        <p>Tas nozīmē mazāk starpnieku, ātrākus lēmumus un skaidru atbildību par rezultātu.</p>
+        <ul class="promises">
+          <li>Piedāvājums ar skaidru apjomu, termiņu un cenu pirms darba sākuma</li>
+          <li>Regulāri starprezultāti, nevis gaidīšana līdz projekta beigām</li>
+          <li>Atbalsts arī pēc risinājuma nodošanas</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact-band" id="kontakti" aria-labelledby="kon-h">
+    <div class="wrap contact">
+      <div class="contact-info">
+        <h2 id="kon-h">Pastāstiet, ko vēlaties uzlabot</h2>
+        <p class="lead">Atbildēsim un ieteiksim nākamo soli. Pirmā saruna jūs ne pie kā nesaista.</p>
+        <dl>
+          <div><dt>E-pasts</dt><dd><a href="mailto:info@azdigital.lv" data-epasts>info@azdigital.lv</a></dd></div>
+          <div><dt>Darbības vieta</dt><dd>Latvija un Baltija</dd></div>
+        </dl>
+      </div>
+      <form id="forma" novalidate>
+        <label class="field"><span>Vārds, uzvārds</span><input name="vards" autocomplete="name" required></label>
+        <label class="field"><span>Uzņēmums <small>(nav obligāti)</small></span><input name="uznemums" autocomplete="organization"></label>
+        <label class="field"><span>E-pasts</span><input name="epasts" type="email" autocomplete="email" required></label>
+        <label class="field"><span>Tālrunis <small>(nav obligāti)</small></span><input name="talrunis" type="tel" autocomplete="tel"></label>
+        <label class="field wide"><span>Kas jūs interesē?</span>
+          <select name="tema">
+            <option>AI konsultācijas un ieviešana</option>
+            <option>Programmatūras izstrāde</option>
+            <option>Tehnoloģiju iegāde un starpniecība</option>
+            <option>Vēl nezinu, gribu aprunāties</option>
+          </select>
+        </label>
+        <label class="field wide"><span>Ziņa</span><textarea name="zina" required placeholder="Īsi aprakstiet savu situāciju vai ideju"></textarea></label>
+        <div class="form-foot">
+          <button class="btn btn-solid" type="submit">Sagatavot e-pastu</button>
+          <p>Poga atvērs jūsu e-pasta programmu ar jau aizpildītu ziņu.</p>
+        </div>
+      </form>
+    </div>
+  </section>
 </main>
-<footer>© 2026 AZ Digital</footer>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="AZ Digital, uz lapas sākumu">
+      <svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#17233A"/><path d="M22 86 L40 34 L58 86" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 34 H98 L66 86 H98" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="73" r="5.5" fill="#C8F53C"/></svg>
+      <span><b style="color:#fff">AZ</b> Digital</span>
+    </a>
+    <nav class="foot-links" aria-label="Kājenes izvēlne">
+      <a href="#pakalpojumi">Pakalpojumi</a>
+      <a href="#paveiktais">Paveiktais</a>
+      <a href="#kontakti">Kontakti</a>
+    </nav>
+    <p>© 2026 AZ Digital</p>
+  </div>
+</footer>
+
+<script>
+  // Maršruta līnija no A līdz Z uzzīmējas vienreiz, kad lapa ielādēta.
+  requestAnimationFrame(function () { requestAnimationFrame(function () {
+    document.querySelector('.route').classList.add('on');
+  }); });
+
+  // Mobilā izvēlne aizveras pēc saites izvēles.
+  document.querySelectorAll('.menu nav a').forEach(function (a) {
+    a.addEventListener('click', function () { document.querySelector('.menu').removeAttribute('open'); });
+  });
+
+  // Kontaktforma sagatavo e-pastu apmeklētāja e-pasta programmā.
+  var EPASTS = document.querySelector('[data-epasts]').textContent.trim();
+  document.getElementById('forma').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    if (!f.reportValidity()) return;
+    var teksts = 'Vārds: ' + f.vards.value +
+      (f.uznemums.value ? '\nUzņēmums: ' + f.uznemums.value : '') +
+      '\nE-pasts: ' + f.epasts.value +
+      (f.talrunis.value ? '\nTālrunis: ' + f.talrunis.value : '') +
+      '\nTēma: ' + f.tema.value + '\n\n' + f.zina.value;
+    location.href = 'mailto:' + EPASTS + '?subject=' + encodeURIComponent('Pieteikums: ' + f.tema.value) +
+      '&body=' + encodeURIComponent(teksts);
+  });
+</script>
 </body>
 </html>
